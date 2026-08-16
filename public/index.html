@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Union API — Documentation</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f1117;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #1a1d27;
+            border-bottom: 1px solid #2d3149;
+            padding: 2rem 3rem;
+        }
+
+        header h1 { font-size: 1.75rem; font-weight: 700; color: #fff; }
+        header p  { color: #94a3b8; margin-top: 0.25rem; font-size: 0.95rem; }
+
+        .base-url {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background: #0f1117;
+            border: 1px solid #2d3149;
+            border-radius: 6px;
+            padding: 0.3rem 0.8rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #7dd3fc;
+        }
+
+        main { max-width: 900px; margin: 2.5rem auto; padding: 0 2rem 4rem; }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #2d3149;
+        }
+
+        .endpoint {
+            background: #1a1d27;
+            border: 1px solid #2d3149;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid #2d3149;
+        }
+
+        .method {
+            font-family: monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            min-width: 58px;
+            text-align: center;
+        }
+
+        .method.get    { background: #14532d; color: #4ade80; }
+        .method.post   { background: #1e3a5f; color: #60a5fa; }
+        .method.put    { background: #422006; color: #fb923c; }
+        .method.delete { background: #450a0a; color: #f87171; }
+
+        .endpoint-path {
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .endpoint-body { padding: 0.85rem 1.25rem; font-size: 0.875rem; color: #94a3b8; }
+
+        .endpoint-body p { margin-bottom: 0.5rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+        }
+        th {
+            text-align: left;
+            padding: 0.4rem 0.75rem;
+            background: #0f1117;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        td { padding: 0.4rem 0.75rem; border-top: 1px solid #1e2235; }
+        td:first-child { font-family: monospace; color: #7dd3fc; }
+        tr:hover td { background: #1e2235; }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 99px;
+            font-weight: 600;
+        }
+        .badge.required { background: #450a0a; color: #f87171; }
+        .badge.optional { background: #1e3a5f; color: #93c5fd; }
+
+        code {
+            background: #0f1117;
+            border: 1px solid #2d3149;
+            border-radius: 4px;
+            padding: 0.1rem 0.4rem;
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: #a78bfa;
+        }
+
+        .response-codes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .code-pill {
+            font-size: 0.75rem;
+            font-family: monospace;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #2d3149;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AP Union API</h1>
+    <p>REST API for the AP Union social platform — Backend course project</p>
+    <span class="base-url">http://localhost:3000</span>
+</header>
+
+<main>
+
+    <!-- ═══ POSTS ════════════════════════════════════════════════════════════ -->
+    <h2>Posts</h2>
+
+    <!-- GET /posts -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method get">GET</span>
+            <span class="endpoint-path">/posts</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Returns a paginated list of public posts. Supports searching, sorting and pagination.</p>
+            <table>
+                <tr><th>Param</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                <tr><td>search</td><td>string</td><td>—</td><td>Filter posts where content contains this value</td></tr>
+                <tr><td>limit</td><td>integer</td><td>10</td><td>Number of results (max 100)</td></tr>
+                <tr><td>offset</td><td>integer</td><td>0</td><td>Number of results to skip</td></tr>
+                <tr><td>sort</td><td>string</td><td>created_at</td><td><code>created_at</code> or <code>id</code></td></tr>
+                <tr><td>order</td><td>string</td><td>desc</td><td><code>asc</code> or <code>desc</code></td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GET /posts/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method get">GET</span>
+            <span class="endpoint-path">/posts/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Returns a single post with like count and comment count.</p>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- POST /posts -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method post">POST</span>
+            <span class="endpoint-path">/posts</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Creates a new post. Send as <code>application/json</code>.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th></th><th>Validation</th></tr>
+                <tr><td>user_id</td><td>integer</td><td><span class="badge required">required</span></td><td>Must reference an existing user</td></tr>
+                <tr><td>content</td><td>string</td><td><span class="badge required">required</span></td><td>1–5000 characters</td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">201 Created</span>
+                <span class="code-pill">404 User Not Found</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUT /posts/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method put">PUT</span>
+            <span class="endpoint-path">/posts/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Updates the content of an existing post.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th></th><th>Validation</th></tr>
+                <tr><td>content</td><td>string</td><td><span class="badge required">required</span></td><td>1–5000 characters</td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE /posts/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method delete">DELETE</span>
+            <span class="endpoint-path">/posts/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Permanently deletes a post and all its media.</p>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ═══ QUESTIONS ════════════════════════════════════════════════════════ -->
+    <h2>Questions</h2>
+
+    <!-- GET /questions -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method get">GET</span>
+            <span class="endpoint-path">/questions</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Returns a paginated list of questions with their answer count. Search on question body, author name or username.</p>
+            <table>
+                <tr><th>Param</th><th>Type</th><th>Default</th><th>Description</th></tr>
+                <tr><td>search</td><td>string</td><td>—</td><td>Searches question body, author name and username</td></tr>
+                <tr><td>limit</td><td>integer</td><td>10</td><td>Number of results (max 100)</td></tr>
+                <tr><td>offset</td><td>integer</td><td>0</td><td>Number of results to skip</td></tr>
+                <tr><td>sort</td><td>string</td><td>created_at</td><td><code>created_at</code>, <code>id</code> or <code>body</code></td></tr>
+                <tr><td>order</td><td>string</td><td>desc</td><td><code>asc</code> or <code>desc</code></td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GET /questions/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method get">GET</span>
+            <span class="endpoint-path">/questions/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Returns a single question with its full list of answers.</p>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- POST /questions -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method post">POST</span>
+            <span class="endpoint-path">/questions</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Creates a new question. Send as <code>application/json</code>.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th></th><th>Validation</th></tr>
+                <tr><td>user_id</td><td>integer</td><td><span class="badge required">required</span></td><td>Must reference an existing user</td></tr>
+                <tr><td>body</td><td>string</td><td><span class="badge required">required</span></td><td>10–1000 characters, must contain letters</td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">201 Created</span>
+                <span class="code-pill">404 User Not Found</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUT /questions/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method put">PUT</span>
+            <span class="endpoint-path">/questions/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Updates an existing question.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th></th><th>Validation</th></tr>
+                <tr><td>body</td><td>string</td><td><span class="badge required">required</span></td><td>10–1000 characters</td></tr>
+                <tr><td>is_showcased</td><td>boolean</td><td><span class="badge optional">optional</span></td><td>true or false</td></tr>
+            </table>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+                <span class="code-pill">422 Validation Error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE /questions/:id -->
+    <div class="endpoint">
+        <div class="endpoint-header">
+            <span class="method delete">DELETE</span>
+            <span class="endpoint-path">/questions/:id</span>
+        </div>
+        <div class="endpoint-body">
+            <p>Deletes a question and all its answers.</p>
+            <div class="response-codes">
+                <span class="code-pill">200 OK</span>
+                <span class="code-pill">404 Not Found</span>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>
